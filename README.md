@@ -45,3 +45,37 @@ docs/                          HLD and database schema diagrams
 - **Ranking:** only each supplier's latest bid counts, sorted by total price (freight + origin + destination). Ties go to the earlier bid.
 - **Revisions:** a supplier can bid again, but only lower than their current bid.
 - **Extension:** if the trigger happens in the last X minutes before close, the close time moves by Y minutes, never past the forced close time.
+
+## Setup
+
+**1. Database**
+
+```powershell
+psql -U postgres -c "CREATE DATABASE british_auction;"
+```
+
+**2. Backend** 
+
+```powershell
+cd backend
+Copy-Item .env.example .env   
+npm install
+npm run dev                   
+```
+
+**3. Frontend** 
+
+```powershell
+cd frontend
+npm install
+npm run dev                    
+```
+
+## Future Improvements
+
+- **Authentication and roles:** login for buyers and suppliers, so a supplier is identified by account instead of name and can only edit their own quotes.
+- **Real-time updates:** WebSockets instead of polling, so new bids and extensions appear instantly for everyone.
+- **Notifications:** email alerts when a supplier is outbid or an auction is extended or closed.
+- **Sealed bidding option:** suppliers see only their own rank, not competitors' prices.
+- **Database migrations:** a migration tool instead of running `schema.sql` on startup.
+- **Docker setup:** one `docker compose up` to start the database, backend and frontend.
