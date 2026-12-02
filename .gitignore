@@ -1,0 +1,4 @@
+node_modules/
+.env
+dist/
+GITHUB_SETUP_GUIDE.md
