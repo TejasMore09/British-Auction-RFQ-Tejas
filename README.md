@@ -22,7 +22,7 @@ Table definitions: [`backend/schema.sql`](backend/schema.sql)
 
 ## Project Structure
 
-
+```
 backend/
 ├── server.js                  Express app, middleware, error handler, starts the server
 ├── db.js                      PostgreSQL pool, type parsers, runs schema.sql on startup
@@ -38,3 +38,4 @@ frontend/
     ├── index.css              Black-and-white theme
     └── pages/                 AuctionList, CreateRfq, AuctionDetails (with quote form)
 docs/                          HLD and database schema diagrams
+```
