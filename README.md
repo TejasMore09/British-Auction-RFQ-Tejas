@@ -39,3 +39,9 @@ frontend/
     └── pages/                 AuctionList, CreateRfq, AuctionDetails (with quote form)
 docs/                          HLD and database schema diagrams
 ```
+## Auction Rules
+
+- **Status** is calculated from the times: Upcoming → Active → Closed, or Force Closed when the auction ended at the forced close time.
+- **Ranking:** only each supplier's latest bid counts, sorted by total price (freight + origin + destination). Ties go to the earlier bid.
+- **Revisions:** a supplier can bid again, but only lower than their current bid.
+- **Extension:** if the trigger happens in the last X minutes before close, the close time moves by Y minutes, never past the forced close time.
